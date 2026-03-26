@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inside the Chocolate Type Classifier</title>
+  <meta
+    name="description"
+    content="An in-depth blog on designing, training, and deploying a Chocolate Type Classifier for real-world quality workflows."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Work+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="halo halo-left" aria-hidden="true"></div>
+  <div class="halo halo-right" aria-hidden="true"></div>
+
+  <header class="hero reveal">
+    <div class="hero-kicker">Food AI Journal / Vol. 01</div>
+    <h1>Inside the Chocolate Type Classifier</h1>
+    <p class="hero-text">
+      A hands-on blueprint for turning ingredient chemistry and sensory measurements into a production-ready ML system that can classify chocolate types with confidence.
+    </p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#story">Start Reading</a>
+      <a class="btn btn-ghost" href="#blueprint">Jump to Blueprint</a>
+    </div>
+  </header>
+
+  <main id="story" class="layout">
+    <article class="main-column">
+      <section class="panel panel-lead reveal">
+        <h2>What Problem Are We Solving?</h2>
+        <p>
+          Product labels often drift from real composition when teams scale quickly. A Chocolate Type Classifier gives manufacturing and quality teams a fast, objective check to confirm whether a batch behaves like Dark, Milk, White, Ruby, or a Specialty profile.
+        </p>
+      </section>
+
+      <section class="timeline reveal">
+        <h2>How the System Is Built</h2>
+        <div class="timeline-item">
+          <h3>1. Data Assembly</h3>
+          <p>Merge recipe data, lab reports, and sensory scores into one tabular dataset with one row per product batch.</p>
+        </div>
+        <div class="timeline-item">
+          <h3>2. Feature Engineering</h3>
+          <p>Create robust features like cocoa-to-sugar ratio, milk-fat density, and acidity bands for better class separation.</p>
+        </div>
+        <div class="timeline-item">
+          <h3>3. Model Training</h3>
+          <p>Train and compare Logistic Regression, XGBoost, and Random Forest models using stratified validation splits.</p>
+        </div>
+        <div class="timeline-item">
+          <h3>4. Decision Layer</h3>
+          <p>Use confidence thresholds to route uncertain predictions for human QA review instead of forcing hard labels.</p>
+        </div>
+      </section>
+
+      <section id="blueprint" class="panel reveal">
+        <h2>Feature Blueprint</h2>
+        <p>
+          Strong classifiers usually combine formulation features with process and sensory features. This multi-view input prevents overfitting to a single ingredient.
+        </p>
+        <div class="chip-grid">
+          <div class="chip">Cocoa solids %</div>
+          <div class="chip">Milk solids %</div>
+          <div class="chip">Sugar %</div>
+          <div class="chip">Cocoa butter %</div>
+          <div class="chip">Viscosity score</div>
+          <div class="chip">Color index</div>
+          <div class="chip">pH range</div>
+          <div class="chip">Texture rating</div>
+        </div>
+      </section>
+
+      <section class="panel reveal">
+        <h2>Evaluation That Matters</h2>
+        <p>
+          For this problem, macro F1-score is usually the best single metric because rare classes like Ruby or Specialty can be ignored by plain accuracy.
+        </p>
+        <ul class="metric-list">
+          <li><strong>Precision:</strong> Avoids false category assignment in label-sensitive workflows.</li>
+          <li><strong>Recall:</strong> Ensures niche classes are still detected.</li>
+          <li><strong>Confusion Matrix:</strong> Shows where Milk and White classes overlap.</li>
+          <li><strong>Calibration:</strong> Makes confidence scores trustworthy for automation.</li>
+        </ul>
+      </section>
+
+      <section class="quote reveal">
+        <p>
+          "The best food classifier is not the most complex model. It is the model your QA team can trust every shift."
+        </p>
+      </section>
+    </article>
+
+    <aside class="side-column">
+      <section class="side-card reveal">
+        <h3>At a Glance</h3>
+        <ul>
+          <li>Task: Multi-class classification</li>
+          <li>Data Type: Tabular + sensory</li>
+          <li>Best Start: Random Forest baseline</li>
+          <li>Deployment: FastAPI + dashboard</li>
+        </ul>
+      </section>
+
+      <section class="side-card reveal">
+        <h3>Suggested Labels</h3>
+        <ul>
+          <li>Dark Chocolate</li>
+          <li>Milk Chocolate</li>
+          <li>White Chocolate</li>
+          <li>Ruby Chocolate</li>
+          <li>Specialty Blend</li>
+        </ul>
+      </section>
+
+      <section class="side-card reveal">
+        <h3>Deployment Checklist</h3>
+        <ol>
+          <li>Save model with version tag</li>
+          <li>Expose /predict endpoint</li>
+          <li>Track drift weekly</li>
+          <li>Review uncertain classes</li>
+        </ol>
+      </section>
+
+      <section class="side-card accent reveal">
+        <h3>Outcome</h3>
+        <p>
+          Teams can reduce mislabeling, speed release decisions, and build a stable base for flavor or origin prediction models.
+        </p>
+      </section>
+    </aside>
+  </main>
+
+  <footer class="footer reveal">
+    <p>Chocolate Type Classifier Blog / Crafted for practical ML storytelling.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
